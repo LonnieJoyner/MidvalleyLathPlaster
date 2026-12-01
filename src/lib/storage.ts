@@ -8,14 +8,17 @@ import { seedProjects } from "./seed";
 
 /**
  * Storage backends:
- * - Vercel Blob (production): enabled when BLOB_READ_WRITE_TOKEN is set.
+ * - Vercel Blob (production): enabled when a store is connected
+ *   (BLOB_READ_WRITE_TOKEN, or BLOB_STORE_ID with Vercel OIDC auth).
  *   Photos are stored as public blobs; the project list is stored as a JSON
  *   blob. Each save writes a new uniquely-named JSON file (so CDN caching can
  *   never serve a stale list) and removes the older ones.
  * - Local filesystem (development): data/projects.json + data/uploads,
  *   served by the /uploads/[file] route.
  */
-export const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+export const useBlob = Boolean(
+  process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID,
+);
 
 const DATA_PREFIX = "data/projects";
 const LOCAL_DATA_FILE = path.join(process.cwd(), "data", "projects.json");

@@ -21,7 +21,7 @@ Built with **Next.js 16** (App Router, Cache Components), **Tailwind CSS v4**, *
 ## Deploy to Vercel
 
 1. Push this repo to GitHub and import it at <https://vercel.com/new>. `vercel.json` is already configured.
-2. **Add photo storage.** In the Vercel project, go to **Storage → Create → Blob**, then connect it to this project. This adds `BLOB_READ_WRITE_TOKEN` automatically.
+2. **Add photo storage.** In the Vercel project, go to **Storage → Create → Blob**, then connect it to this project. Choose **public** access. Connecting adds `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID` automatically.
 3. **Add environment variables** under Project → Settings → Environment Variables:
    | Name | Value |
    | --- | --- |
@@ -40,7 +40,7 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
-Without `BLOB_READ_WRITE_TOKEN`, projects and photos are saved to the local `data/` folder (git-ignored). That's handy for development, but it does **not** persist on Vercel, so connect a Blob store for production.
+Without `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID`, projects and photos are saved to the local `data/` folder (git-ignored). That's handy for development, but it does **not** persist on Vercel, so connect a Blob store for production.
 
 ## Project structure
 
