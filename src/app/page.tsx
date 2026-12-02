@@ -43,14 +43,6 @@ export default async function Page() {
     telephone: site.phone,
     email: site.email,
     foundingDate: String(site.established),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.city,
-      addressRegion: site.address.state,
-      postalCode: site.address.zip,
-      addressCountry: "US",
-    },
     areaServed: site.serviceAreas.map((c) => `${c}, CA`),
     url: site.url,
   };
@@ -281,14 +273,6 @@ export default async function Page() {
                   label="Email"
                   value={site.email}
                 />
-                <ContactRow
-                  href={`https://maps.google.com/?q=${encodeURIComponent(
-                    `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`,
-                  )}`}
-                  icon={<MapPin className="h-5 w-5" />}
-                  label="Shop"
-                  value={`${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`}
-                />
               </div>
             </div>
             <div className="rounded-3xl bg-white p-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)] sm:p-8">
@@ -314,10 +298,6 @@ export default async function Page() {
             <a href={`mailto:${site.email}`} className="block break-all hover:text-white">
               {site.email}
             </a>
-            <p>
-              {site.address.street}, {site.address.city}, {site.address.state}{" "}
-              {site.address.zip}
-            </p>
           </div>
           <div className="text-sm md:text-right">
             <p>CA Contractor License #{site.license}</p>

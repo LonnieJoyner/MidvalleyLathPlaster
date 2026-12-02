@@ -8,12 +8,6 @@ export const site = {
   phoneHref: "tel:+15306800491",
   smsHref: "sms:+15306800491",
   email: "lonniejoyner777@yahoo.com",
-  address: {
-    street: "981 Liberty Lane",
-    city: "Chico",
-    state: "CA",
-    zip: "95928",
-  },
   serviceAreas: [
     "Chico",
     "Oroville",
